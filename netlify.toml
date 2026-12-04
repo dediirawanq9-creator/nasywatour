@@ -1,0 +1,9 @@
+# This repo is a Google Apps Script project with no build step.
+# The build copies the pages into the publish directory ("nasywa") and injects
+# web/gas-shim.js, which routes google.script.run calls to the deployed
+# Apps Script web app. Code.js is server-side Apps Script and is not published.
+#   Admin.html (public website) -> /
+#   Index.html (admin panel)    -> /admin
+[build]
+  command = "mkdir -p nasywa && cp web/gas-shim.js nasywa/ && for p in 'Admin.html:index.html' 'Index.html:admin.html'; do sed 's#<head>#<head>\\n  <script src=\"/gas-shim.js\"></script>#' \"${p%%:*}\" > \"nasywa/${p##*:}\"; done"
+  publish = "nasywa"
