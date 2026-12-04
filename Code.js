@@ -1,13 +1,3 @@
-/**
- * NASYWA TOUR & TRAVEL — Google Apps Script Backend
- * Mendukung hosting langsung di Apps Script (/exec) DAN frontend terpisah di Netlify (CORS JSON API).
- *
- * Cara Setup:
- * 1. Jalankan setupNasywa() satu kali dari editor Apps Script.
- * 2. Password admin otomatis disetel ke: adminhq12345678
- *    Untuk mereset ulang password kapan saja, jalankan fungsi resetAdminPassword().
- */
-
 const CFG = {
   brand: "Nasywa Tour & Travel",
   tagline: "Your Journey Our Commitment",
