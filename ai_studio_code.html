@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#125a57">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f2a2a; --muted: #5b6766; --line: #dde7e5; --paper: #ffffff;
+      --sand: #ebf4f2; --sea-50: #eef5f4; --sea-100: #d6e8e6;
+      --sea-600: #19706c; --sea-700: #125a57; --sea-800: #0e4644;
+      --clay: #b5562a; --clay-dark: #95441f; --wa: #1f8f4d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Plus Jakarta Sans", sans-serif; }
+    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; color: var(--ink); letter-spacing: -0.01em; line-height: 1.2; margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1152px, calc(100% - 32px)); margin: auto; }
+    header.topbar { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); }
+    .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-size: 19px; font-weight: 600; }
+    .brand img { height: 40px; width: auto; }
+    .navlinks { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+    .navlinks a:hover { color: var(--sea-700); }
+    .dropdown { position: relative; }
+    .dropmenu { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 300px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; box-shadow: 0 12px 28px rgba(18,90,87,0.12); }
+    .dropdown:hover .dropmenu { display: grid; }
+    .dropmenu a { padding: 10px 12px; border-radius: 8px; }
+    .dropmenu a:hover { background: var(--sea-50); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; background: var(--sea-700); color: #fff; }
+    .btn:hover { background: var(--sea-800); }
+    .btn.accent { background: var(--clay); }
+    .btn.accent:hover { background: var(--clay-dark); }
+    .btn.outline { background: #fff; color: var(--ink); border: 1px solid rgba(31,42,42,0.2); }
+    .btn.wa { background: var(--wa); }
+    .menuBtn { display: none; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 20px; cursor: pointer; }
+    .mobilelinks { display: none; border-top: 1px solid var(--line); background: #fff; padding: 12px 16px; }
+    .mobilelinks.open { display: grid; gap: 8px; }
+    .hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; min-height: 580px; display: flex; align-items: center; padding: 64px 0; }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.52; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero h1 { color: #fff; font-size: clamp(34px, 5vw, 58px); max-width: 760px; }
+    .hero p.sub { color: rgba(255,255,255,0.9); font-size: 18px; max-width: 600px; margin: 18px 0 32px; }
+    .searchbox { background: #fff; color: var(--ink); border-radius: 12px; padding: 12px; max-width: 760px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.2); }
+    .searchbox label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 4px; }
+    .searchbox select { width: 100%; margin-top: 4px; border: 0; border-radius: 8px; padding: 10px; background: rgba(235,244,242,0.6); }
+    .sec { padding: 64px 0; }
+    .sec.sand { background: var(--sand); }
+    .sechead { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+    .sechead h2 { font-size: clamp(24px, 3vw, 32px); }
+    .sechead p { color: var(--muted); margin: 6px 0 0; }
+    .link { font-weight: 600; color: var(--sea-700); text-decoration: underline; text-underline-offset: 4px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .stylecard .imgwrap { position: relative; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
+    .stylecard img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .stylecard:hover img { transform: scale(1.05); }
+    .overlay { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(31,42,42,0.62); backdrop-filter: blur(4px); border-radius: 8px; padding: 12px 14px; color: #fff; }
+    .tripcard { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(18,90,87,0.04); }
+    .tripimg { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--sand); }
+    .tripimg img { width: 100%; height: 100%; object-fit: cover; }
+    .pill-top { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.95); color: var(--ink); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 99px; }
+    .pill-bot { position: absolute; bottom: 12px; left: 12px; background: rgba(31,42,42,0.72); color: #fff; font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 99px; }
+    .tripbody { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .tripfoot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: end; }
+    .destcard { position: relative; display: block; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; }
+    .destcard img { width: 100%; height: 100%; object-fit: cover; }
+    .whygrid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+    .whyitem { border-top: 2px solid var(--sea-600); padding-top: 14px; }
+    .testcard { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 22px; }
+    .faqitem { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .faqitem summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+    footer.footer { background: var(--sea-800); color: var(--sea-50); padding: 48px 0 24px; font-size: 14px; margin-top: 64px; }
+    .footgrid { display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 32px; }
+    .footer a { color: var(--sea-100); display: block; margin: 6px 0; }
+    .footer a:hover { color: #fff; }
+    .formbox { max-width: 720px; margin: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+    .input { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 6px; }
+    @media (max-width: 900px) { .navlinks { display: none; } .menuBtn { display: inline-flex; } .grid4 { grid-template-columns: repeat(2, 1fr); } .grid3 { grid-template-columns: 1fr 1fr; } .whygrid { grid-template-columns: 1fr; } .footgrid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .searchbox { grid-template-columns: 1fr; } .grid3, .grid2, .footgrid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="?" id="siteBrand">Nasywa Tour &amp; Travel</a>
+      <nav class="navlinks">
+        <a href="?">Beranda</a>
+        <div class="dropdown">
+          <a href="?page=paket">Paket Wisata ▾</a>
+          <div class="dropmenu">
+            <a href="?page=paket&cat=Open%20Trip"><b>Open Trip</b><br><small style="color:var(--muted)">Gabung jadwal pasti</small></a>
+            <a href="?page=paket&cat=Private%20Trip"><b>Private Trip</b><br><small style="color:var(--muted)">Khusus rombongan Anda</small></a>
+            <a href="?page=paket&cat=Family%20Trip"><b>Family Trip</b><br><small style="color:var(--muted)">Nyaman untuk keluarga</small></a>
+            <a href="?page=paket&cat=Company%20Trip"><b>Company Trip</b><br><small style="color:var(--muted)">Outing &amp; gathering kantor</small></a>
+            <a href="?page=paket" style="color:var(--sea-700);font-weight:600;border-top:1px solid var(--line)">Lihat semua paket →</a>
+          </div>
+        </div>
+        <a href="?page=destinasi">Destinasi</a>
+        <a href="?page=galeri">Galeri</a>
+        <a href="?page=tentang">Tentang Kami</a>
+        <a href="?page=kontak">Kontak</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn accent" href="?page=booking">Booking Sekarang</a>
+        <button class="menuBtn" onclick="document.getElementById('mobileNav').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobilelinks">
+      <a href="?">Beranda</a>
+      <a href="?page=paket">Semua Paket</a>
+      <a href="?page=destinasi">Destinasi</a>
+      <a href="?page=galeri">Galeri</a>
+      <a href="?page=tentang">Tentang Kami</a>
+      <a href="?page=kontak">Kontak</a>
+      <a href="?page=booking" class="btn accent">Booking Sekarang</a>
+    </div>
+  </header>
+
+  <main id="app"><div class="container" style="padding:64px 0">Memuat Nasywa Tour &amp; Travel...</div></main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footgrid">
+        <div>
+          <h3 style="color:#fff;font-size:20px">Nasywa Tour &amp; Travel</h3>
+          <p style="color:var(--sea-100);margin-top:8px">Your Journey Our Commitment</p>
+        </div>
+        <div>
+          <strong style="color:#fff">Paket</strong>
+          <a href="?page=paket&cat=Open%20Trip">Open Trip</a>
+          <a href="?page=paket&cat=Private%20Trip">Private Trip</a>
+          <a href="?page=paket&cat=Family%20Trip">Family Trip</a>
+          <a href="?page=paket&cat=Company%20Trip">Company Trip</a>
+        </div>
+        <div>
+          <strong style="color:#fff">Info</strong>
+          <a href="?page=tentang">Tentang Kami</a>
+          <a href="?page=destinasi">Destinasi</a>
+          <a href="?page=journal">Travel Journal</a>
+          <a href="?page=faq">FAQ</a>
+        </div>
+        <div>
+          <strong style="color:#fff">Hubungi kami</strong>
+          <p id="footContact" style="color:var(--sea-100)"></p>
+          <p id="footAddress" style="color:var(--sea-100)"></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const page = params.get('page') || 'home';
+    let DB = {};
+
+    const money = n => n ? 'Rp' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Number(n)) : 'Hubungi admin';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const arr = s => String(s || '').split('|').filter(Boolean);
+    const pg = () => Object.fromEntries((DB.pages || []).map(x => [x.key, x.content]));
+
+    google.script.run
+      .withSuccessHandler(d => { DB = d || {}; render(); })
+      .withFailureHandler(() => { document.getElementById('app').innerHTML = '<div class="container" style="padding:64px 0">Jalankan setupNasywa() di Apps Script.</div>'; })
+      .getPublicData();
+
+    function card(p) {
+      const cat = arr(p.category)[0] || 'Open Trip';
+      const price = p.price_open || p.price_private || p.price_family || p.price_company;
+      const sc = (DB.schedules || []).filter(x => x.package_id === p.id);
+      return `<article class="tripcard">
+        <div class="tripimg">
+          <img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">
+          <span class="pill-top">${sc.length ? sc.length + ' jadwal tersedia' : 'Jadwal fleksibel'}</span>
+          <span class="pill-bot">${esc(p.duration)}</span>
+        </div>
+        <div class="tripbody">
+          <h3><a href="?page=detail&id=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
+          <p style="color:var(--muted);font-size:14px;margin:6px 0 0">${esc(p.destination)}</p>
+          <div class="tripfoot">
+            <div><small style="color:var(--muted)">${esc(cat)} · mulai dari</small><div style="font-weight:700">${money(price)} / pax</div></div>
+            <a class="link" href="?page=detail&id=${encodeURIComponent(p.id)}">Detail →</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const s = DB.settings || {};
+      const pk = DB.packages || [];
+      const dest = DB.destinations || [];
+      const banner = (DB.banners || [])[0];
+      if (s.logo_url) {
+        document.getElementById('siteBrand').innerHTML = `<img src="${esc(s.logo_url)}" alt=""> <span>${esc(s.brand_name || 'Nasywa Tour & Travel')}</span>`;
+      }
+      document.getElementById('footAddress').textContent = s.office_address || '';
+      document.getElementById('footContact').textContent = (s.phone || '0811860905') + ' · ' + (s.email || '');
+
+      let html = '';
+      if (page === 'home') {
+        const types = [
+          ['Open Trip', s.open_trip_image || 'https://nasywatour.com/storage/settings/FjqvkKOK3auEKGfsWcSO0JB9Tz9zk2KE.webp', pg().type_open_desc || ''],
+          ['Private Trip', s.private_trip_image || 'https://nasywatour.com/storage/settings/vFsu5VJjf5RVzlU9Wsmpw5ZgTpF1oYeI.webp', pg().type_private_desc || ''],
+          ['Family Trip', s.family_trip_image || 'https://nasywatour.com/storage/settings/oRDrEwSdsp5m23UdokN5cIxbsqVnDjOK.webp', pg().type_family_desc || ''],
+          ['Company Trip', s.company_trip_image || 'https://nasywatour.com/storage/settings/8rXHFIWxlgmNbmKk1B8etq97lyo0h1uw.webp', pg().type_company_desc || '']
+        ];
+        html = `<section class="hero">
+          <img class="hero-bg" src="${esc((banner && banner.image_url) || s.hero_image || '')}" alt="">
+          <div class="container">
+            <h1>${esc((banner && banner.title) || s.hero_title || 'Jelajahi Indonesia bersama Nasywa Tour & Travel')}</h1>
+            <p class="sub">${esc((banner && banner.subtitle) || s.hero_subtitle || '')}</p>
+            <div class="searchbox">
+              <div><label>Jenis trip</label><select id="scCat"><option value="">Semua jenis</option><option>Open Trip</option><option>Private Trip</option><option>Family Trip</option><option>Company Trip</option></select></div>
+              <div><label>Mau ke mana?</label><select id="scDest"><option value="">Semua destinasi</option>${dest.map(d => `<option>${esc(d.name)}</option>`).join('')}</select></div>
+              <button class="btn accent" onclick="location.href='?page=paket&cat='+encodeURIComponent(document.getElementById('scCat').value)+'&dest='+encodeURIComponent(document.getElementById('scDest').value)">Cari paket</button>
+            </div>
+          </div>
+        </section>
+        <section class="sec"><div class="container"><div class="sechead"><div><h2>Pilih gaya perjalanan Anda</h2><p>Berangkat bareng peserta lain, atau atur sendiri untuk rombongan.</p></div></div><div class="grid4">${types.map(t => `<a class="stylecard" href="?page=paket&cat=${encodeURIComponent(t[0])}"><div class="imgwrap"><img src="${esc(t[1])}" alt="${esc(t[0])}"><div class="overlay"><b>${esc(t[0])}</b></div></div><p style="font-size:14px;color:var(--muted)">${esc(t[2])}</p></a>`).join('')}</div></div></section>
+        <section class="sec"><div class="container"><div class="sechead"><div><h2>Open trip terdekat</h2></div><a class="link" href="?page=paket&cat=Open%20Trip">Semua jadwal</a></div><div class="grid3">${pk.filter(p => arr(p.category).includes('Open Trip')).slice(0, 6).map(card).join('')}</div></div></section>
+        <section class="sec sand"><div class="container"><div class="sechead"><div><h2>Destinasi pilihan</h2></div><a class="link" href="?page=destinasi">Semua destinasi</a></div><div class="grid3">${dest.slice(0, 6).map(d => `<a class="destcard" href="?page=paket&dest=${encodeURIComponent(d.name)}"><img src="${esc(d.image_url)}" alt="${esc(d.name)}"><div class="overlay"><b>${esc(d.name)}</b><br><small>${esc(d.region)}</small></div></a>`).join('')}</div></div></section>`;
+      } else if (page === 'paket') {
+        const cat = params.get('cat') || '', dst = params.get('dest') || '';
+        const list = pk.filter(p => (!cat || arr(p.category).includes(cat)) && (!dst || p.destination === dst));
+        html = `<section class="sec"><div class="container"><h1>Paket Wisata</h1><div class="grid3" style="margin-top:24px">${list.map(card).join('')}</div></div></section>`;
+      } else if (page === 'destinasi') {
+        html = `<section class="sec"><div class="container"><h1>Destinasi Wisata</h1><div class="grid3" style="margin-top:24px">${dest.map(d => `<a class="destcard" href="?page=paket&dest=${encodeURIComponent(d.name)}"><img src="${esc(d.image_url)}" alt="${esc(d.name)}"><div class="overlay"><b>${esc(d.name)}</b><br><small>${esc(d.region)}</small></div></a>`).join('')}</div></div></section>`;
+      } else if (page === 'galeri') {
+        html = `<section class="sec"><div class="container"><h1>Galeri Perjalanan</h1><div class="grid3" style="margin-top:24px">${(DB.gallery || []).map(g => `<div class="tripcard"><img src="${esc(g.image_url)}" style="width:100%;aspect-ratio:4/3;object-fit:cover"><div class="tripbody"><b>${esc(g.title)}</b><p style="font-size:13px;color:var(--muted)">${esc(g.caption)}</p></div></div>`).join('')}</div></div></section>`;
+      } else if (page === 'detail') {
+        const p = pk.find(x => x.id === params.get('id')) || pk[0];
+        html = p ? `<section class="sec"><div class="container"><div class="grid2"><div><img src="${esc(p.image_url)}" style="width:100%;border-radius:12px"><h1 style="margin-top:16px">${esc(p.name)}</h1><p>${esc(p.description)}</p></div><div><h3>Harga per kategori</h3><p>Open Trip: ${money(p.price_open)}<br>Private Trip: ${money(p.price_private)}<br>Family Trip: ${money(p.price_family)}<br>Company Trip: ${money(p.price_company)}</p><a class="btn accent" href="?page=booking&pkg=${encodeURIComponent(p.id)}">Booking Sekarang</a></div></div></div></section>` : '';
+      } else if (page === 'booking') {
+        html = `<section class="sec"><div class="container"><div class="formbox"><h1>Booking Sekarang</h1><form onsubmit="submitBook(event)" style="margin-top:16px;display:grid;gap:12px"><label>Paket Wisata<select name="package_id" class="input">${pk.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label><label>Kategori<select name="trip_category" class="input"><option>Open Trip</option><option>Private Trip</option><option>Family Trip</option><option>Company Trip</option></select></label><label>Nama Lengkap<input name="customer_name" class="input" required></label><label>Nomor WhatsApp<input name="whatsapp" class="input" required></label><label>Jumlah Peserta<input name="pax" type="number" min="1" value="1" class="input"></label><label>Catatan<textarea name="notes" class="input"></textarea></label><button class="btn accent" type="submit">Kirim Permintaan Booking</button><div id="bkRes"></div></form></div></div></section>`;
+      } else {
+        html = `<section class="sec"><div class="container"><h1>${esc(pg().about_title || 'Nasywa Tour & Travel')}</h1><p>${esc(pg().about_profile || '')}</p></div></section>`;
+      }
+      document.getElementById('app').innerHTML = html;
+    }
+
+    function submitBook(e) {
+      e.preventDefault();
+      const b = Object.fromEntries(new FormData(e.target).entries());
+      google.script.run.withSuccessHandler(r => {
+        document.getElementById('bkRes').innerHTML = 'Permintaan tersimpan! Kode: <b>' + esc(r.booking_code) + '</b>';
+        window.open(r.whatsapp_url, '_blank');
+      }).withFailureHandler(err => alert(err.message || err)).createBooking(b);
+    }
+  </script>
+</body>
+</html>
